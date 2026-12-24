@@ -119,7 +119,7 @@ func business() -> void:
 
 func diagnostics() -> void:
 	sec("Diagnóstico"); var f := Diag.files(); check(f.size() == 4 and f.values().all(func(x) -> bool: return str(x) != ""), "genera %s" % [f.keys()]); check(JSON.parse_string(f["Diagnostico-Dispositivo.json"]) is Dictionary and JSON.parse_string(f["Resultados-Pruebas.json"]) is Dictionary, "los JSON son válidos")
-	check(f["Benchmark-Rendimiento.csv"].contains(",") , "el CSV tiene columnas"); var u := OS.get_environment("USERNAME"); check(u == "" or not str(f.values()).contains(u), "los informes no contienen el nombre de usuario del equipo"); var r := Diag.export_all(); check(r.ok, "exporta en disco"); var t := Diag.self_test(); check(t.keys().all(func(k) -> bool: return t[k] or k == "tactil"), "autoprueba: %s" % [t])
+	check(f["Benchmark-Rendimiento.csv"].contains(",") , "el CSV tiene columnas"); var u := OS.get_environment("USERNAME"); check(u == "" or not str(f.values()).contains(u), "los informes no contienen el nombre de usuario del equipo"); Diag.only_internal = true; var r := Diag.export_all(); check(r.ok, "exporta en disco"); var t := Diag.self_test(); check(t.keys().all(func(k) -> bool: return t[k] or k == "tactil"), "autoprueba: %s" % [t])
 
 func play() -> void:
 	sec("Partida"); fresh(); State.tutorial = 6; Flow.next = {}; var g: Game = load("res://world/game.tscn").instantiate(); add_child(g); g.process_mode = PROCESS_MODE_PAUSABLE; await wait(1); Controls.bot = {"throttle": 0.0, "brake": 0.0, "steer": 0.0}

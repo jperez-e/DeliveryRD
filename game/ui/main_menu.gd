@@ -17,7 +17,11 @@ func _ready() -> void:
 	var last := Save.latest()
 	if not State.active and last > 0: Save.read(last)
 	_look(); Bus.look_changed.connect(_look); Bus.vehicle_changed.connect(_look)
-	add_child(ui); ui.add_child(root); home()
+	add_child(ui)
+	var g := Gradient.new(); g.colors = PackedColorArray([Color(Pal.TINTA, 0.86), Color(Pal.TINTA, 0.6), Color(Pal.TINTA, 0.0)]); g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	var gt := GradientTexture2D.new(); gt.gradient = g; gt.width = 128; gt.height = 4
+	var scrim := TextureRect.new(); scrim.texture = gt; scrim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE; scrim.set_anchors_preset(Control.PRESET_LEFT_WIDE); scrim.anchor_right = 0.62; ui.add_child(scrim)
+	ui.add_child(root); home()
 	if Diag.crashed_before and not Content.has_meta("avisado"): Content.set_meta("avisado", 1); _notice("La última vez el juego se cerró de golpe. El registro está guardado en Configuración › Diagnóstico.")
 
 func _look() -> void: model.build(State.bike_def().style, State.look(), true)

@@ -2,8 +2,10 @@ extends Node
 ## Capturas de juego en distintos lugares, horas y climas: «nombre:x,z:rumbo:hora[:lluvia][:mirada]».
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS; State.reset(); State.mode = "libre_prueba"; State.tutorial = 6; State.sectors = CityLayout.SECTORS.keys()
-	var q: String = OS.get_environment("CALIDAD"); if q != "": Settings.v.merge(Settings.PRESETS[q], true); Settings.apply()
-	Settings.v.fps = 0; Engine.max_fps = 0
+	var q: String = OS.get_environment("CALIDAD"); if q != "": Settings.v.merge(Settings.preset(q), true); Settings.apply()
+	var ex := OS.get_environment("AJUSTES") # p. ej. scale=1.0,effects=0
+	for kv in ex.split(",", false): Settings.v[kv.get_slice("=", 0)] = str_to_var(kv.get_slice("=", 1))
+	Settings.apply(); Settings.v.fps = 0; Engine.max_fps = 0
 	for a in OS.get_cmdline_user_args():
 		var p := a.split(":"); var o := p[1].split_floats(","); State.mode = "historia"
 		State.player_pos = Vector3(o[0], 0, o[1]); State.player_yaw = deg_to_rad(float(p[2])); State.minute = float(p[3]) * 60; Flow.next = {}

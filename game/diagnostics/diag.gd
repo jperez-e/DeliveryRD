@@ -111,9 +111,10 @@ func files() -> Dictionary:
 	return {"Diagnostico-Dispositivo.json": JSON.stringify(info(), "  "), "Benchmark-Rendimiento.csv": csv, "Registro-Errores.txt": err, "Resultados-Pruebas.json": JSON.stringify({"autoprueba": self_test(), "metricas_locales": metrics()}, "  ")}
 
 ## Exporta a Descargas; si el sistema no lo permite, a la carpeta del juego. Verifica releyendo.
+var only_internal := false ## las pruebas no escriben en Descargas
 func export_all() -> Dictionary:
 	var fs := files()
-	var dirs := [OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS), OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS), ProjectSettings.globalize_path("user://")]
+	var dirs := ["" if only_internal else OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS), "" if only_internal else OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS), ProjectSettings.globalize_path("user://")]
 	for d: String in dirs:
 		if d == "": continue
 		var folder := d.path_join("DeliveryRD-Diagnostico")

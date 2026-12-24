@@ -13,7 +13,7 @@ func _ready() -> void:
 		if a == "shots": shots = true
 		elif a.is_valid_int(): goal = int(a)
 	Save.dir = "user://prueba"; DirAccess.make_dir_recursive_absolute(Save.dir); Save.erase(1); Save.slot = 1
-	DirAccess.make_dir_recursive_absolute("res://shots"); Settings.v.merge(Settings.PRESETS.alto, true); Settings.apply()
+	DirAccess.make_dir_recursive_absolute("res://shots"); Settings.v.merge(Settings.preset("alto"), true); Settings.apply()
 	State.reset(); Flow.next = {}; seed(7)
 	g = load("res://world/game.tscn").instantiate(); add_child(g); g.process_mode = PROCESS_MODE_PAUSABLE; bot = Bot.new(g)
 	if shots: g.hud.pad.force_show = true; g.hud._place()

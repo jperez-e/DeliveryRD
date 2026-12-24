@@ -1,7 +1,7 @@
 extends Node
 ## Mide el coste de CPU de cada sistema llamando a su _process/_physics_process por separado.
 func _ready() -> void:
-	State.reset(); State.tutorial = 6; State.player_pos = Vector3(172, 0, -10); Flow.next = {}; Settings.v.merge(Settings.PRESETS.medio, true); Settings.apply()
+	State.reset(); State.tutorial = 6; State.player_pos = Vector3(172, 0, -10); Flow.next = {}; Settings.v.merge(Settings.preset("medio"), true); Settings.apply()
 	var g: Game = load("res://world/game.tscn").instantiate(); add_child(g); Controls.bot = {"throttle": 0.5, "brake": 0.0, "steer": 0.0}; await get_tree().create_timer(5).timeout
 	var rows := []
 	var all: Array[Node] = [g]; var i := 0
