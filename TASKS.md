@@ -13,7 +13,7 @@
 - [ ] Más utilidad para los callejones en las rutas.
 - [ ] Repartidores propios visibles en la calle.
 - [ ] Peatones que crucen en los pasos.
-- [ ] Prueba automática de cámara.
+- [ ] Prueba automática de cámara y de que el tráfico respeta la luz roja.
 
 ## Hecho en 0.1.0
 Ver `CHANGELOG.md`.

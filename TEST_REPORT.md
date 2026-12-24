@@ -25,7 +25,7 @@ Todo se ejecutó en Godot 4.7.2 sobre Windows (i5-4570S, Intel HD 4600). **No se
 | 10 | Entrega | Correcto | Sistemas y piloto |
 | 11 | Recompensas | Correcto | Buena y mala entrega comparadas |
 | 12 | Tráfico | Correcto | 8 min simulados: 0 trancados, 0 encimados |
-| 13 | Semáforos | Correcto | El tráfico los respeta; las infracciones se registran |
+| 13 | Semáforos | Parcial | Las infracciones del jugador se registran (piloto). Que el tráfico respete la luz está programado y sin atascos en 8 min, pero no tiene una comprobación propia |
 | 14 | Compra de vehículos | Correcto | Precio exacto, nivel, sin doble cobro |
 | 15 | Mejoras | Correcto | Las 7 cambian estadísticas |
 | 16 | Progresión | Correcto | 16 misiones completables, habilidades |
