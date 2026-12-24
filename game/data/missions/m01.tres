@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_32gwr"]
+
+[resource]
+script = ExtResource("1_32gwr")
+id = "m01"
+order = 1
+chapter = "El primer mandado"
+title = "Arranca el motor"
+from = "Doña Tatica"
+message = "Mijo, ¿tú eres el del motor? Ven al colmado y llévame un pedido. Si lo haces bien, te recomiendo con medio barrio."
+goal = "Haz tu primera entrega"
+reward_money = 300
+reward_xp = 40

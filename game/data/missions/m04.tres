@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_48ywg"]
+
+[resource]
+script = ExtResource("1_48ywg")
+id = "m04"
+order = 4
+chapter = "Nombre en el barrio"
+title = "Todo tipo de bulto"
+from = "Lic. Nereida"
+message = "No todo es comida, también hay medicinas y papeles. Enséñame que sirves para todo."
+goal = "Entrega 3 tipos de pedido distintos"
+metric = "types_done"
+target = 3
+since_start = false
+reward_money = 700
+reward_xp = 80
+reward_item = "casco_turquesa"

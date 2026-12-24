@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_5cp4j"]
+
+[resource]
+script = ExtResource("1_5cp4j")
+id = "demanda"
+name = "Cocina a full"
+message = "%s está lleno: paga 40 % más por cada entrega."
+icon = "comida"
+weight = 3.0
+minutes = 100.0
+effect = {
+"shop_boost": 0.4
+}

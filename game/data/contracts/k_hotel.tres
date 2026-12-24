@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ContractDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/contract_def.gd" id="1_f3r3m"]
+
+[resource]
+script = ExtResource("1_f3r3m")
+id = "k_hotel"
+client = "Hotel Brisa Coral"
+desc = "Antojos de los huéspedes."
+order_types = PackedStringArray("comida", "especial", "flores")
+amount = 10
+pay = 8200
+penalty = 900
+min_reputation = 40
+sector = "malecon"

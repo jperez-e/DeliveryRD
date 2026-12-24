@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AchievementDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/achievement_def.gd" id="1_8k6fj"]
+
+[resource]
+script = ExtResource("1_8k6fj")
+id = "noche20"
+name = "Lechuza"
+desc = "20 entregas de noche"
+metric = "night"
+target = 20
+reward = 2500

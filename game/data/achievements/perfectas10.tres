@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AchievementDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/achievement_def.gd" id="1_pp72a"]
+
+[resource]
+script = ExtResource("1_pp72a")
+id = "perfectas10"
+name = "Pulso firme"
+desc = "10 entregas perfectas"
+metric = "perfect"
+target = 10
+reward = 1200

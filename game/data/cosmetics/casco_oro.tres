@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_s4qpd"]
+
+[resource]
+script = ExtResource("1_s4qpd")
+id = "casco_oro"
+name = "Casco dorado"
+slot = "casco"
+price = 9000
+level = 9
+color = Color(0.9098039, 0.7254902, 0.13725491, 1)
+color2 = Color(0.47843137, 0.2901961, 0.07058824, 1)
+shape = "cresta"

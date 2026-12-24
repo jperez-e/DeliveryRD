@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChallengeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/challenge_def.gd" id="1_1h8ei"]
+
+[resource]
+script = ExtResource("1_1h8ei")
+id = "eficiencia"
+name = "Con lo que queda"
+desc = "Cuatro entregas con un cuarto de tanque. Planifica y no aceleres de más."
+order_type = "colmado"
+seconds = 330.0
+deliveries = 4
+fuel = 24.0
+medals = PackedInt32Array(0, 50, 100)

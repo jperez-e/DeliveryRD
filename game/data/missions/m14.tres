@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_tehmd"]
+
+[resource]
+script = ExtResource("1_tehmd")
+id = "m14"
+order = 14
+chapter = "Puerto Caoba entero"
+title = "Músculo industrial"
+from = "Don Silverio"
+message = "Aquí las cajas pesan. Trae la Mula o tráete valor."
+goal = "Entrega 5 pedidos empresariales"
+metric = "type_empresarial"
+target = 5
+since_start = false
+reward_money = 4500
+reward_xp = 320
+reward_item = "diseno_llamas"

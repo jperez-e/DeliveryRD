@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_uqnke"]
+
+[resource]
+script = ExtResource("1_uqnke")
+id = "colmado"
+name = "Pedido de colmado"
+icon = "colmado"
+color = Color(1, 0.8235294, 0.24705882, 1)
+base_pay = 85
+pay_per_100m = 34.0
+speed_expected = 7.6
+slack = 30.0
+xp = 28
+items = PackedStringArray("plátanos y salami", "una funda de hielo", "arroz y habichuelas", "pan de agua", "café y azúcar")
+lines = PackedStringArray("¡Justo a tiempo pa\' la cena!", "Quédate con el menudo.", "Dile a Tatica que me lo apunte.")

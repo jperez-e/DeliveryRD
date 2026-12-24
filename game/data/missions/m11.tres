@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_r54v1"]
+
+[resource]
+script = ExtResource("1_r54v1")
+id = "m11"
+order = 11
+chapter = "Dueño de tu ruta"
+title = "La primera nómina"
+from = "Lcda. Peralta"
+message = "Una empresa de una sola persona es un trabajo con logo. Contrata a alguien de confianza."
+goal = "Contrata 2 repartidores"
+metric = "couriers"
+target = 2
+since_start = false
+reward_money = 2500
+reward_xp = 200
+reward_item = "caja_dorada"

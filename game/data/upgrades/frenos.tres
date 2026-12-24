@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="1_3qv5a"]
+
+[resource]
+script = ExtResource("1_3qv5a")
+id = "frenos"
+name = "Frenos"
+desc = "Se detiene en menos metros"
+icon = "freno"
+costs = PackedInt32Array(650, 1900, 4600)
+mult = {
+"brake": 0.14
+}

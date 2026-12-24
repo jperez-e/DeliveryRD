@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContractDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/contract_def.gd" id="1_hc1w3"]
+
+[resource]
+script = ExtResource("1_hc1w3")
+id = "k_colmado"
+client = "Red de colmados La Esperanza"
+desc = "Mandados diarios del barrio."
+order_types = PackedStringArray("colmado", "comida")
+amount = 8
+pay = 2600

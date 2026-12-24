@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_84e7p"]
+
+[resource]
+script = ExtResource("1_84e7p")
+id = "uniforme_caoba"
+name = "Uniforme caoba"
+slot = "uniforme"
+price = 900
+level = 3
+color = Color(0.6392157, 0.2901961, 0.22745098, 1)
+color2 = Color(0.9411765, 0.8627451, 0.72156864, 1)

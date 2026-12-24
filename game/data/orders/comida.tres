@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_l7k4c"]
+
+[resource]
+script = ExtResource("1_l7k4c")
+id = "comida"
+name = "Comida preparada"
+icon = "comida"
+color = Color(1, 0.49803922, 0.3137255, 1)
+base_pay = 95
+pay_per_100m = 36.0
+speed_expected = 8.4
+slack = 26.0
+fragility = 0.35
+xp = 32
+items = PackedStringArray("bandera completa", "pastelitos calientes", "mofongo", "sancocho para tres", "bizcocho de dos pisos", "yaniqueques")
+lines = PackedStringArray("¡Llegó caliente todavía!", "Se me hacía la boca agua.", "Eso huele a gloria.")

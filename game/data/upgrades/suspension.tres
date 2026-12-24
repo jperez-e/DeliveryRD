@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="1_04t6s"]
+
+[resource]
+script = ExtResource("1_04t6s")
+id = "suspension"
+name = "Suspensión"
+desc = "Cuida la carga y aguanta golpes"
+icon = "resorte"
+costs = PackedInt32Array(750, 2200, 5400)
+mult = {
+"cushion": 0.22,
+"stability": 0.18
+}

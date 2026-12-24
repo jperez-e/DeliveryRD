@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_h8f8k"]
+
+[resource]
+script = ExtResource("1_h8f8k")
+id = "uniforme_noche"
+name = "Chaqueta noche"
+slot = "uniforme"
+price = 2400
+level = 6
+color = Color(0.13725491, 0.15294118, 0.16862746, 1)
+color2 = Color(1, 0.77254903, 0.19215687, 1)

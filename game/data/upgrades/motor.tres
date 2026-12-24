@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="1_ilpfu"]
+
+[resource]
+script = ExtResource("1_ilpfu")
+id = "motor"
+name = "Motor"
+desc = "Más velocidad y salida"
+costs = PackedInt32Array(900, 2900, 7200)
+mult = {
+"accel": 0.1,
+"top_speed": 0.06
+}

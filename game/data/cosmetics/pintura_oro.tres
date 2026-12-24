@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_nm8uv"]
+
+[resource]
+script = ExtResource("1_nm8uv")
+id = "pintura_oro"
+name = "Oro viejo"
+price = 4000
+level = 8
+color = Color(0.8509804, 0.64705884, 0.1254902, 1)

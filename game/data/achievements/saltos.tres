@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AchievementDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/achievement_def.gd" id="1_5p86y"]
+
+[resource]
+script = ExtResource("1_5p86y")
+id = "saltos"
+name = "Motor con alas"
+desc = "Salta las 6 rampas"
+metric = "ramps"
+target = 6
+reward = 2000

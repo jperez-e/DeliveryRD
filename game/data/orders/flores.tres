@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_6xqqh"]
+
+[resource]
+script = ExtResource("1_6xqqh")
+id = "flores"
+name = "Flores"
+icon = "flor"
+color = Color(0.8784314, 0.33333334, 0.57254905, 1)
+base_pay = 140
+pay_per_100m = 42.0
+speed_expected = 7.8
+fragility = 0.6
+xp = 44
+min_level = 2
+hour_from = 7.0
+hour_to = 21.0
+items = PackedStringArray("un ramo de girasoles", "rosas del aniversario", "orquídeas", "una corona de cayenas")
+lines = PackedStringArray("¡Ay, qué detalle!", "Están fresquecitas.", "Se va a poner a llorar.")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_wched"]
+
+[resource]
+script = ExtResource("1_wched")
+id = "plaza_altamira"
+name = "Plaza Altamira"
+kind = "super"
+owner_name = "Gerente Rosario"
+cell = Vector2i(7, 1)
+along = 0.3
+width = 46.0
+color = Color(0.9529412, 0.8901961, 0.7019608, 1)
+accent = Color(0.078431375, 0.72156864, 0.6509804, 1)
+open_from = 9.0
+open_to = 23.0
+orders = PackedStringArray("tecnologia", "supermercado", "especial")
+min_level = 8

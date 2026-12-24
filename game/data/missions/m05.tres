@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_cw67j"]
+
+[resource]
+script = ExtResource("1_cw67j")
+id = "m05"
+order = 5
+chapter = "Nombre en el barrio"
+title = "Cruzar el río"
+from = "Chef Modesto"
+message = "Del otro lado del puente se mueve el dinero de verdad. Saca tu permiso del Centro desde el mapa del teléfono."
+goal = "Desbloquea el Centro"
+metric = "sectors"
+target = 2
+since_start = false
+reward_money = 900
+reward_xp = 90

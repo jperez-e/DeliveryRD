@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ContractDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/contract_def.gd" id="1_e3xdq"]
+
+[resource]
+script = ExtResource("1_e3xdq")
+id = "k_cafe"
+client = "Café Monte Adentro"
+desc = "Muestras para toda la ciudad."
+order_types = PackedStringArray("empresarial", "paquete")
+amount = 12
+days = 3
+pay = 11500
+penalty = 1200
+min_reputation = 55
+sector = "industrial"

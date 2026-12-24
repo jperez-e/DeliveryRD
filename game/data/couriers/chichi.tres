@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_ayudn"]
+
+[resource]
+script = ExtResource("1_ayudn")
+id = "chichi"
+name = "Chichí"
+bio = "Rápido, simpático y un chin despistado."
+speed = 4
+care = 2
+salary = 460
+fee = 900

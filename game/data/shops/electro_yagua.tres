@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_r4xkt"]
+
+[resource]
+script = ExtResource("1_r4xkt")
+id = "electro_yagua"
+name = "Electro Yagua"
+kind = "tecnologia"
+owner_name = "Ing. Luna"
+cell = Vector2i(6, 3)
+side = "s"
+along = 0.3
+width = 16.0
+color = Color(0.18431373, 0.29411766, 0.56078434, 1)
+accent = Color(0.3019608, 0.8784314, 0.8156863, 1)
+open_from = 9.0
+open_to = 21.0
+orders = PackedStringArray("tecnologia", "paquete")
+min_level = 3

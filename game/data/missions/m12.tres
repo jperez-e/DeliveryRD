@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_txe4h"]
+
+[resource]
+script = ExtResource("1_txe4h")
+id = "m12"
+order = 12
+chapter = "Dueño de tu ruta"
+title = "Palabra de contrato"
+from = "Lcda. Peralta"
+message = "Firma con un cliente fijo y cumple. Eso vale más que cien volantes."
+goal = "Cumple 2 contratos"
+metric = "contracts"
+target = 2
+since_start = false
+reward_money = 3500
+reward_xp = 260

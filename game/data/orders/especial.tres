@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_jddaq"]
+
+[resource]
+script = ExtResource("1_jddaq")
+id = "especial"
+name = "Encargo especial"
+icon = "estrella"
+color = Color(1, 0.77254903, 0.19215687, 1)
+base_pay = 340
+pay_per_100m = 58.0
+speed_expected = 8.8
+slack = 24.0
+fragility = 0.8
+xp = 85
+min_level = 4
+items = PackedStringArray("un bizcocho de boda", "una güira firmada", "un trofeo de pelota", "una lámpara de vitral")
+lines = PackedStringArray("¡Eres un artista del motor!", "Pensé que era imposible.", "Te ganaste mi confianza.")

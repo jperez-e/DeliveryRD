@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_3wgxk"]
+
+[resource]
+script = ExtResource("1_3wgxk")
+id = "administracion"
+name = "Administración"
+desc = "+8 % de ingresos de tu empresa"
+icon = "oficina"
+per_rank = {
+"business": 0.08
+}

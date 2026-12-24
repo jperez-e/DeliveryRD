@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_cx1dc"]
+
+[resource]
+script = ExtResource("1_cx1dc")
+id = "solidaridad"
+name = "Jornada comunitaria"
+message = "El barrio recoge medicinas. Los medicamentos dan el doble de reputación."
+icon = "medicina"
+minutes = 200.0
+hour_from = 8.0
+hour_to = 17.0
+effect = {
+"rep_type": "medicamentos"
+}

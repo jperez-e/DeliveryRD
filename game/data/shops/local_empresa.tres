@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_bb2jl"]
+
+[resource]
+script = ExtResource("1_bb2jl")
+id = "local_empresa"
+name = "Local Delivery RD"
+kind = "empresa"
+owner_name = "Tú"
+cell = Vector2i(3, 5)
+width = 16.0
+color = Color(0.078431375, 0.2, 0.3137255, 1)
+accent = Color(1, 0.77254903, 0.19215687, 1)
+open_from = 0.0
+open_to = 24.0
+orders = PackedStringArray()

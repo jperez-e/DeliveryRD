@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_4vexi"]
+
+[resource]
+script = ExtResource("1_4vexi")
+id = "diseno_doble"
+name = "Doble raya"
+slot = "diseno"
+price = 700
+level = 3
+color = Color(0.078431375, 0.2, 0.3137255, 1)
+shape = "doble"

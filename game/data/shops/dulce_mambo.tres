@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_ygpyq"]
+
+[resource]
+script = ExtResource("1_ygpyq")
+id = "dulce_mambo"
+name = "Repostería Dulce Mambo"
+kind = "comida"
+owner_name = "Yokasta"
+cell = Vector2i(1, 5)
+side = "e"
+along = 0.4
+width = 13.0
+color = Color(0.96862745, 0.6509804, 0.75686276, 1)
+accent = Color(0.5411765, 0.23921569, 0.41960785, 1)
+open_to = 20.0
+orders = PackedStringArray("comida", "especial")
+min_level = 2

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ContractDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/contract_def.gd" id="1_2nbsj"]
+
+[resource]
+script = ExtResource("1_2nbsj")
+id = "k_farmacia"
+client = "Farmacia Santa Caoba"
+desc = "Recetas a domicilio, sin fallar."
+order_types = PackedStringArray("medicamentos")
+amount = 5
+pay = 3000
+penalty = 400
+min_reputation = 10

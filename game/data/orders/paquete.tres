@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_2fck1"]
+
+[resource]
+script = ExtResource("1_2fck1")
+id = "paquete"
+name = "Paquete pequeño"
+color = Color(0.7882353, 0.56078434, 0.3372549, 1)
+base_pay = 100
+pay_per_100m = 36.0
+fragility = 0.25
+items = PackedStringArray("unos tenis nuevos", "una encomienda", "repuestos", "un regalo envuelto")
+lines = PackedStringArray("¡Ya era hora de estrenar!", "Ni un golpe tiene.", "Gracias, campeón.")

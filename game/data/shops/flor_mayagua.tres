@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_8f6xv"]
+
+[resource]
+script = ExtResource("1_8f6xv")
+id = "flor_mayagua"
+name = "Floristería Mayagua"
+kind = "flores"
+owner_name = "Altagracia"
+cell = Vector2i(2, 3)
+side = "s"
+along = 0.8
+width = 13.0
+color = Color(0.7137255, 0.8666667, 0.47843137, 1)
+accent = Color(0.8392157, 0.24705882, 0.49803922, 1)
+open_from = 8.0
+open_to = 20.0
+orders = PackedStringArray("flores")
+min_level = 2

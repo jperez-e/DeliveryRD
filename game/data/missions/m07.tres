@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_6j15t"]
+
+[resource]
+script = ExtResource("1_6j15t")
+id = "m07"
+order = 7
+chapter = "La ciudad grande"
+title = "Dos pájaros de un tiro"
+from = "Don Kikí"
+message = "El que lleva un solo pollo a la vez se hace viejo. Monta varios pedidos y organiza tu ruta."
+goal = "Completa 3 rutas múltiples"
+metric = "multi_routes"
+target = 3
+reward_money = 1300
+reward_xp = 140

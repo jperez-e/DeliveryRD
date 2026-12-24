@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="VehicleDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/vehicle_def.gd" id="1_1f1gf"]
+
+[resource]
+script = ExtResource("1_1f1gf")
+id = "relampago"
+name = "Relámpago 250"
+desc = "Sale disparada y dobla fino, pero no perdona al que se duerme."
+style = "deportiva"
+price = 38000
+level = 5
+top_speed = 26.0
+accel = 10.5
+brake = 17.0
+handling = 1.12
+grip = 1.12
+stability = 0.72
+capacity = 1
+fuel_use = 1.7
+durability = 0.85
+upkeep = 140
+paint = Color(1, 0.69803923, 0.11764706, 1)
+engine_pitch = 1.35

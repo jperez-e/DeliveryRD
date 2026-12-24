@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_kydfr"]
+
+[resource]
+script = ExtResource("1_kydfr")
+id = "almacenes_puerto"
+name = "Almacenes Puerto Caoba"
+kind = "almacen"
+owner_name = "Don Silverio"
+cell = Vector2i(1, 0)
+side = "s"
+along = 0.4
+width = 38.0
+color = Color(0.7882353, 0.43529412, 0.23137255, 1)
+accent = Color(1, 0.8235294, 0.24705882, 1)
+open_from = 6.0
+open_to = 21.0
+orders = PackedStringArray("empresarial", "paquete", "tecnologia")
+min_level = 6

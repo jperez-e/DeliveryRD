@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_uw3c0"]
+
+[resource]
+script = ExtResource("1_uw3c0")
+id = "empresarial"
+name = "Pedido empresarial"
+icon = "oficina"
+color = Color(0.56078434, 0.62352943, 0.6901961, 1)
+base_pay = 290
+pay_per_100m = 50.0
+speed_expected = 7.6
+slack = 36.0
+fragility = 0.3
+weight = 3
+xp = 70
+min_level = 4
+hour_from = 7.0
+hour_to = 20.0
+items = PackedStringArray("material de oficina", "muestras de café", "cajas de inventario")
+lines = PackedStringArray("Firmado y sellado.", "Contamos contigo la próxima.", "Puntualidad de empresa grande.")

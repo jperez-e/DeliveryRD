@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_jjumj"]
+
+[resource]
+script = ExtResource("1_jjumj")
+id = "lapicito"
+name = "Papelería El Lapicito"
+kind = "papeleria"
+owner_name = "Profe Danilo"
+cell = Vector2i(3, 2)
+side = "s"
+along = 0.3
+width = 13.0
+color = Color(0.49803922, 0.76862746, 0.9411765, 1)
+accent = Color(0.9411765, 0.70980394, 0.18039216, 1)
+open_from = 8.0
+open_to = 19.0
+orders = PackedStringArray("documentos", "paquete")

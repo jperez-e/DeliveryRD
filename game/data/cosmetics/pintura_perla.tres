@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_pq55s"]
+
+[resource]
+script = ExtResource("1_pq55s")
+id = "pintura_perla"
+name = "Perla"
+price = 1200
+level = 5
+color = Color(0.9647059, 0.9411765, 0.9019608, 1)

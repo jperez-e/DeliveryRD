@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_eubds"]
+
+[resource]
+script = ExtResource("1_eubds")
+id = "tiempo"
+name = "Gestión del tiempo"
+desc = "+7 % de tiempo por pedido"
+icon = "reloj"
+per_rank = {
+"time": 0.07
+}

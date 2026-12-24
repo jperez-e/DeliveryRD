@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_pkyhp"]
+
+[resource]
+script = ExtResource("1_pkyhp")
+id = "boutique_nube"
+name = "Boutique Nube"
+kind = "flores"
+owner_name = "Isaura"
+cell = Vector2i(6, 0)
+side = "s"
+width = 16.0
+color = Color(0.9411765, 0.9019608, 1, 1)
+accent = Color(0.627451, 0.42352942, 0.8352941, 1)
+open_from = 9.0
+open_to = 21.0
+orders = PackedStringArray("flores", "paquete", "especial")
+min_level = 8

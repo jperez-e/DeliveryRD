@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_oo0tc"]
+
+[resource]
+script = ExtResource("1_oo0tc")
+id = "gran_saco"
+name = "Supermercado El Gran Saco"
+kind = "super"
+owner_name = "Sra. Batista"
+cell = Vector2i(7, 5)
+width = 30.0
+color = Color(0.20784314, 0.6901961, 0.3529412, 1)
+accent = Color(1, 0.9529412, 0.8627451, 1)
+orders = PackedStringArray("supermercado", "colmado")
+min_level = 3

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_sohnj"]
+
+[resource]
+script = ExtResource("1_sohnj")
+id = "pintura_turquesa"
+name = "Turquesa"
+price = 350
+color = Color(0.078431375, 0.72156864, 0.6509804, 1)

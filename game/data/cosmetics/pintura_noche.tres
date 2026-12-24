@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_2pj2u"]
+
+[resource]
+script = ExtResource("1_2pj2u")
+id = "pintura_noche"
+name = "Noche"
+price = 900
+level = 4
+color = Color(0.13333334, 0.1882353, 0.2901961, 1)

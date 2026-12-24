@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_jcnld"]
+
+[resource]
+script = ExtResource("1_jcnld")
+id = "m06"
+order = 6
+chapter = "Nombre en el barrio"
+title = "Con guante de seda"
+from = "Yokasta"
+message = "Mis bizcochos no aguantan un hoyo. Demuéstrame que puedes llevar algo sin un rasguño."
+goal = "Logra 4 entregas perfectas"
+metric = "perfect"
+target = 4
+reward_money = 1100
+reward_xp = 120
+reward_item = "uniforme_mango"

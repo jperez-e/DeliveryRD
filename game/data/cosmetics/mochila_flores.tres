@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_uxh5u"]
+
+[resource]
+script = ExtResource("1_uxh5u")
+id = "mochila_flores"
+name = "Mochila cayena"
+slot = "mochila"
+price = 1500
+level = 5
+color = Color(0.8784314, 0.33333334, 0.57254905, 1)
+color2 = Color(1, 0.8784314, 0.5411765, 1)

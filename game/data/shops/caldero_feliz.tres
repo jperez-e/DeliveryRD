@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_hbsvx"]
+
+[resource]
+script = ExtResource("1_hbsvx")
+id = "caldero_feliz"
+name = "Comedor El Caldero Feliz"
+kind = "comida"
+owner_name = "Chef Modesto"
+cell = Vector2i(3, 3)
+side = "s"
+along = 0.35
+width = 15.0
+color = Color(1, 0.49803922, 0.3137255, 1)
+accent = Color(1, 0.9529412, 0.8627451, 1)
+open_to = 23.0
+orders = PackedStringArray("comida")

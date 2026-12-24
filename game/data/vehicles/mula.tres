@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/vehicle_def.gd" id="1_tgbdu"]
+
+[resource]
+script = ExtResource("1_tgbdu")
+id = "mula"
+name = "Mula 150 Carga"
+desc = "Parrilla ancha y suspensión de camión. Lleva cuatro bultos sin pestañear."
+style = "carga"
+price = 19500
+level = 3
+top_speed = 16.0
+accel = 5.4
+handling = 0.86
+grip = 1.08
+stability = 1.5
+capacity = 4
+fuel_use = 1.25
+durability = 1.4
+upkeep = 85
+paint = Color(0.18431373, 0.5254902, 0.7882353, 1)
+engine_pitch = 0.8

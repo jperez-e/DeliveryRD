@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_4tuht"]
+
+[resource]
+script = ExtResource("1_4tuht")
+id = "uniforme_mango"
+name = "Uniforme mango"
+slot = "uniforme"
+price = 600
+level = 2
+color = Color(1, 0.6039216, 0.18039216, 1)
+color2 = Color(0.16470589, 0.22745098, 0.3019608, 1)

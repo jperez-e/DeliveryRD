@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_10scx"]
+
+[resource]
+script = ExtResource("1_10scx")
+id = "caja_coral"
+name = "Caja coral"
+slot = "caja"
+price = 550
+level = 2
+color = Color(1, 0.3647059, 0.3019608, 1)
+color2 = Color(1, 0.9529412, 0.8627451, 1)

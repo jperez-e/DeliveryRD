@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_h4wea"]
+
+[resource]
+script = ExtResource("1_h4wea")
+id = "patronales"
+name = "Fiestas patronales"
+message = "¡Hay fiesta en el parque! Luces, música y propinas dobles por el barrio."
+icon = "fiesta"
+weight = 1.2
+minutes = 240.0
+min_level = 2
+hour_from = 15.0
+hour_to = 21.0
+effect = {
+"party": true,
+"tips": 1.0
+}

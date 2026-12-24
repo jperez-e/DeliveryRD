@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_e6m8k"]
+
+[resource]
+script = ExtResource("1_e6m8k")
+id = "mochila_sol"
+name = "Mochila sol"
+slot = "mochila"
+price = 500
+level = 2
+color = Color(1, 0.77254903, 0.19215687, 1)
+color2 = Color(0.078431375, 0.2, 0.3137255, 1)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChallengeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/challenge_def.gd" id="1_m5rtl"]
+
+[resource]
+script = ExtResource("1_m5rtl")
+id = "planificacion"
+name = "Cuatro bultos, una ruta"
+desc = "Cuatro pedidos a la vez en la Mula. El orden lo decides tú."
+vehicle = "mula"
+order_type = "paquete"
+seconds = 300.0
+deliveries = 4
+multi = 4
+medals = PackedInt32Array(0, 45, 90)

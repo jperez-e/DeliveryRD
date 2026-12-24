@@ -1,0 +1,18 @@
+/toolchain/
+/builds/
+/signing/
+/game/.godot/
+/game/shots/
+*.log
+*.iml
+.idea/
+.gradle/
+.kotlin/
+local.properties
+# Plantilla vacía de Android Studio que ya estaba en la carpeta: no la usa el juego y se conserva intacta en disco
+/app/
+/gradle/
+/gradlew
+/gradlew.bat
+/*.gradle.kts
+/gradle.properties

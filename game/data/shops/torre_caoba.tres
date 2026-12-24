@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_vu3he"]
+
+[resource]
+script = ExtResource("1_vu3he")
+id = "torre_caoba"
+name = "Torre Caoba"
+kind = "oficina"
+owner_name = "Lcda. Peralta"
+cell = Vector2i(7, 4)
+width = 24.0
+color = Color(0.7254902, 0.8117647, 0.84705883, 1)
+accent = Color(0.078431375, 0.2, 0.3137255, 1)
+open_from = 8.0
+open_to = 19.0
+orders = PackedStringArray("documentos", "empresarial")
+min_level = 4

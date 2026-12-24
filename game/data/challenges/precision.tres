@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChallengeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/challenge_def.gd" id="1_8rpru"]
+
+[resource]
+script = ExtResource("1_8rpru")
+id = "precision"
+name = "Bizcocho de tres pisos"
+desc = "Tres entregas delicadísimas. Al segundo golpe, se acabó."
+order_type = "especial"
+seconds = 260.0
+max_hits = 1
+medals = PackedInt32Array(0, 40, 80)

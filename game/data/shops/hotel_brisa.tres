@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_55e43"]
+
+[resource]
+script = ExtResource("1_55e43")
+id = "hotel_brisa"
+name = "Hotel Brisa Coral"
+kind = "hotel"
+owner_name = "Concierge Félix"
+cell = Vector2i(1, 7)
+side = "s"
+width = 30.0
+color = Color(1, 0.8901961, 0.8156863, 1)
+accent = Color(1, 0.3647059, 0.3019608, 1)
+open_from = 6.0
+open_to = 26.0
+orders = PackedStringArray("especial", "paquete", "flores")
+min_level = 5

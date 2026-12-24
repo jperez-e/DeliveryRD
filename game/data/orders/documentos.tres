@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_xkr5x"]
+
+[resource]
+script = ExtResource("1_xkr5x")
+id = "documentos"
+name = "Documentos"
+icon = "documento"
+color = Color(0.49803922, 0.76862746, 0.9411765, 1)
+base_pay = 110
+pay_per_100m = 40.0
+speed_expected = 9.0
+slack = 24.0
+fragility = 0.05
+xp = 34
+hour_from = 8.0
+hour_to = 19.0
+items = PackedStringArray("un acta notarial", "planos", "exámenes corregidos", "un contrato")
+lines = PackedStringArray("Sin una arruga. Perfecto.", "Llegó antes del cierre.", "Eso es seriedad.")

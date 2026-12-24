@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_6sdli"]
+
+[resource]
+script = ExtResource("1_6sdli")
+id = "amparo"
+name = "Amparo"
+bio = "Veinte años de cartera la respaldan."
+care = 4
+salary = 540
+fee = 1400
+min_reputation = 15

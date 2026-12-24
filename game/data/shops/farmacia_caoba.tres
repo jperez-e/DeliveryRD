@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_jab0p"]
+
+[resource]
+script = ExtResource("1_jab0p")
+id = "farmacia_caoba"
+name = "Farmacia Santa Caoba"
+kind = "farmacia"
+owner_name = "Lic. Nereida"
+cell = Vector2i(2, 5)
+along = 0.55
+color = Color(0.9607843, 0.9843137, 0.96862745, 1)
+accent = Color(0.12156863, 0.6627451, 0.44313726, 1)
+open_to = 26.0
+orders = PackedStringArray("medicamentos")

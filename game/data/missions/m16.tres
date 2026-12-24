@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_5qvc3"]
+
+[resource]
+script = ExtResource("1_5qvc3")
+id = "m16"
+order = 16
+chapter = "Puerto Caoba entero"
+title = "Cada entrega cuenta"
+from = "Doña Tatica"
+message = "Empezaste con un motor prestado de suerte. Mira ahora. Ponle cinco motores a esa empresa y que se oiga en todo el puerto."
+goal = "Ten 5 repartidores trabajando"
+metric = "couriers"
+target = 5
+since_start = false
+reward_money = 15000
+reward_xp = 800
+reward_item = "casco_oro"

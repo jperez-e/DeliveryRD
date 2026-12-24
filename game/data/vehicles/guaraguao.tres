@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="VehicleDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/vehicle_def.gd" id="1_ih7um"]
+
+[resource]
+script = ExtResource("1_ih7um")
+id = "guaraguao"
+name = "Guaraguao 110"
+desc = "La guerrera del barrio: noble, gastadora de nada y fácil de llevar."
+price = 6500
+accel = 6.6
+brake = 14.0
+handling = 1.05
+fuel_use = 0.9
+upkeep = 50
+paint = Color(0.8862745, 0.23921569, 0.23921569, 1)

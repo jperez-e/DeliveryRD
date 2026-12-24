@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AchievementDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/achievement_def.gd" id="1_g4yx3"]
+
+[resource]
+script = ExtResource("1_g4yx3")
+id = "cien"
+name = "Centenario"
+desc = "Completa 100 entregas"
+target = 100
+reward = 6000

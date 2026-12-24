@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_4qc1i"]
+
+[resource]
+script = ExtResource("1_4qc1i")
+id = "urgente"
+name = "Pedido urgente"
+message = "Entró un encargo urgente. Poco tiempo y muy buena paga."
+icon = "reloj"
+weight = 3.0
+minutes = 40.0
+min_level = 2
+effect = {
+"urgent": true
+}

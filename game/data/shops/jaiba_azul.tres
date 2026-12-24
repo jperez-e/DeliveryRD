@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_hldky"]
+
+[resource]
+script = ExtResource("1_hldky")
+id = "jaiba_azul"
+name = "Marisquería La Jaiba Azul"
+kind = "comida"
+owner_name = "Capitán Beto"
+cell = Vector2i(5, 7)
+side = "s"
+along = 0.4
+width = 18.0
+color = Color(0.24705882, 0.654902, 0.8392157, 1)
+accent = Color(1, 0.9529412, 0.8627451, 1)
+open_from = 11.0
+open_to = 26.0
+orders = PackedStringArray("comida")
+min_level = 5

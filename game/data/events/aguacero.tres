@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_dgrix"]
+
+[resource]
+script = ExtResource("1_dgrix")
+id = "aguacero"
+name = "Aguacero"
+message = "Se cayó el cielo. Pagan 25 % más, pero la calle resbala."
+icon = "lluvia"
+weight = 3.0
+minutes = 110.0
+effect = {
+"pay": 0.25,
+"rain": 1.0
+}

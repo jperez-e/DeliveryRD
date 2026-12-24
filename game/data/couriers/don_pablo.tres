@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_0antq"]
+
+[resource]
+script = ExtResource("1_0antq")
+id = "don_pablo"
+name = "Don Pablo"
+bio = "Lento pero seguro. Los clientes lo adoran."
+speed = 2
+care = 5
+salary = 480
+fee = 1200
+min_reputation = 20

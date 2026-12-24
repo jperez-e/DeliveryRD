@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_borpl"]
+
+[resource]
+script = ExtResource("1_borpl")
+id = "cafe_monte"
+name = "Café Monte Adentro"
+kind = "almacen"
+owner_name = "Mercedes"
+cell = Vector2i(2, 1)
+along = 0.4
+width = 36.0
+color = Color(0.47843137, 0.2901961, 0.18039216, 1)
+accent = Color(0.95686275, 0.8862745, 0.52156866, 1)
+open_from = 6.0
+open_to = 20.0
+orders = PackedStringArray("empresarial", "colmado")
+min_level = 6

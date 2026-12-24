@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AchievementDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/achievement_def.gd" id="1_mn33i"]
+
+[resource]
+script = ExtResource("1_mn33i")
+id = "vecino"
+name = "Todo Puerto Caoba"
+desc = "Desbloquea los 5 sectores"
+metric = "sectors"
+target = 5
+reward = 5000

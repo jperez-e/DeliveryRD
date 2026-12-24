@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="1_80apu"]
+
+[resource]
+script = ExtResource("1_80apu")
+id = "durabilidad"
+name = "Chasis reforzado"
+desc = "Se desgasta menos"
+icon = "escudo"
+costs = PackedInt32Array(700, 2000, 4800)
+mult = {
+"durability": 0.25
+}

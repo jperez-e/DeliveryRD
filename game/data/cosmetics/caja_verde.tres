@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_cwjmc"]
+
+[resource]
+script = ExtResource("1_cwjmc")
+id = "caja_verde"
+name = "Caja palma"
+slot = "caja"
+price = 900
+level = 4
+color = Color(0.20784314, 0.6901961, 0.3529412, 1)
+color2 = Color(1, 0.8235294, 0.24705882, 1)

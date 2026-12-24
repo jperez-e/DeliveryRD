@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_m0rbu"]
+
+[resource]
+script = ExtResource("1_m0rbu")
+id = "casco_blanco"
+name = "Casco blanco"
+slot = "casco"
+color = Color(0.95686275, 0.95686275, 0.9411765, 1)
+color2 = Color(0.16470589, 0.18431373, 0.21176471, 1)

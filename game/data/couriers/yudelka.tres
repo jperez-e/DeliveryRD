@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_yee1o"]
+
+[resource]
+script = ExtResource("1_yee1o")
+id = "yudelka"
+name = "Yudelka"
+bio = "Campeona de motocross retirada."
+speed = 5
+salary = 760
+fee = 3000
+min_reputation = 45

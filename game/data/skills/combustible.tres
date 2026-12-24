@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_sdfda"]
+
+[resource]
+script = ExtResource("1_sdfda")
+id = "combustible"
+name = "Pie liviano"
+desc = "-8 % de consumo"
+icon = "gota"
+per_rank = {
+"fuel_use": -0.08
+}

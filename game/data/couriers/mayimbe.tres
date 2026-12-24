@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_kpmtd"]
+
+[resource]
+script = ExtResource("1_kpmtd")
+id = "mayimbe"
+name = "La Mayimba"
+bio = "Una leyenda de las entregas en Puerto Caoba."
+speed = 5
+care = 5
+salary = 1050
+fee = 6000
+min_reputation = 65

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_6mfpb"]
+
+[resource]
+script = ExtResource("1_6mfpb")
+id = "calle_cerrada"
+name = "Calle cerrada"
+message = "Están arreglando una tubería. Hay un tramo cerrado y la ruta cambió."
+icon = "cono"
+weight = 2.0
+minutes = 180.0
+effect = {
+"close_edge": true
+}

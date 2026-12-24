@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_8vpuj"]
+
+[resource]
+script = ExtResource("1_8vpuj")
+id = "bomba_barata"
+name = "Bajó el combustible"
+message = "Ramoncito amaneció de buenas: combustible a mitad de precio."
+icon = "gota"
+weight = 1.5
+minutes = 200.0
+effect = {
+"fuel": 0.5
+}

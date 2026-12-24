@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_gcn7m"]
+
+[resource]
+script = ExtResource("1_gcn7m")
+id = "pintura_cana"
+name = "Verde caña"
+price = 450
+level = 2
+color = Color(0.47843137, 0.78039217, 0.30980393, 1)

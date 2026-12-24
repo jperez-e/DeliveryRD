@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_bcchx"]
+
+[resource]
+script = ExtResource("1_bcchx")
+id = "caja_dorada"
+name = "Caja dorada"
+slot = "caja"
+price = 3500
+level = 7
+color = Color(0.9098039, 0.7254902, 0.13725491, 1)
+color2 = Color(0.078431375, 0.2, 0.3137255, 1)

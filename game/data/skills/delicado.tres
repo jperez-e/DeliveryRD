@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_yvpnl"]
+
+[resource]
+script = ExtResource("1_yvpnl")
+id = "delicado"
+name = "Manos de seda"
+desc = "-15 % de daño a la carga"
+icon = "copa"
+per_rank = {
+"cushion": 0.15
+}

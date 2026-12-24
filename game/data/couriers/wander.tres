@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_2nuuo"]
+
+[resource]
+script = ExtResource("1_2nuuo")
+id = "wander"
+name = "Wander"
+bio = "Se sabe cada callejón del barrio."
+care = 2
+salary = 380
+fee = 500

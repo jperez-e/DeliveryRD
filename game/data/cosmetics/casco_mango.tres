@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/cosmetic_def.gd" id="1_ie4qx"]
+
+[resource]
+script = ExtResource("1_ie4qx")
+id = "casco_mango"
+name = "Casco mango"
+slot = "casco"
+price = 700
+level = 3
+color = Color(1, 0.6039216, 0.18039216, 1)
+shape = "franja"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="1_d62kk"]
+
+[resource]
+script = ExtResource("1_d62kk")
+id = "eficiencia"
+name = "Carburador fino"
+desc = "Gasta menos combustible"
+icon = "gota"
+costs = PackedInt32Array(600, 1700, 4000)
+mult = {
+"fuel_use": -0.14
+}

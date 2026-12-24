@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_jwijs"]
+
+[resource]
+script = ExtResource("1_jwijs")
+id = "tecnologia"
+name = "Producto tecnológico"
+icon = "tecno"
+color = Color(0.3019608, 0.49803922, 0.8784314, 1)
+base_pay = 210
+pay_per_100m = 48.0
+speed_expected = 7.6
+slack = 30.0
+fragility = 0.7
+xp = 55
+min_level = 3
+items = PackedStringArray("una laptop", "un televisor", "una consola retro", "audífonos de estudio")
+lines = PackedStringArray("Prendió a la primera.", "Con ese cuidado, te recomiendo.", "La caja está intacta.")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_v4clj"]
+
+[resource]
+script = ExtResource("1_v4clj")
+id = "supermercado"
+name = "Compra del súper"
+icon = "super"
+color = Color(0.20784314, 0.6901961, 0.3529412, 1)
+base_pay = 150
+pay_per_100m = 40.0
+speed_expected = 7.2
+slack = 34.0
+fragility = 0.3
+weight = 2
+xp = 40
+min_level = 2
+items = PackedStringArray("la compra de la semana", "tres fundas y un galón de agua", "huevos y vegetales")
+lines = PackedStringArray("¡Ni un huevo roto!", "Ponlo ahí en la galería.", "Con esto comemos el mes.")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_wjpbb"]
+
+[resource]
+script = ExtResource("1_wjpbb")
+id = "negociacion"
+name = "Labia"
+desc = "+6 % de pago"
+icon = "dinero"
+per_rank = {
+"pay": 0.06
+}

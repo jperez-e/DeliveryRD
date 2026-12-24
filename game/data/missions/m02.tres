@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_a41of"]
+
+[resource]
+script = ExtResource("1_a41of")
+id = "m02"
+order = 2
+chapter = "El primer mandado"
+title = "Calentando gomas"
+from = "Doña Tatica"
+message = "¡Llegó enterito! Ya le hablé de ti a Modesto y a Nereida. Dale, que hay hambre y hay gripe."
+goal = "Completa 3 entregas"
+target = 3
+reward_money = 450
+reward_xp = 60

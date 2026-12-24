@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_tmveg"]
+
+[resource]
+script = ExtResource("1_tmveg")
+id = "logistica"
+name = "Logística"
+desc = "+1 pedido visible y mejor pago en ruta múltiple"
+icon = "mapa"
+per_rank = {
+"multi": 0.08,
+"offers": 1
+}

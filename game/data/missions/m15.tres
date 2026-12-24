@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_legpg"]
+
+[resource]
+script = ExtResource("1_legpg")
+id = "m15"
+order = 15
+chapter = "Puerto Caoba entero"
+title = "Lo que esconde la ciudad"
+from = "Profe Danilo"
+message = "Dicen que alguien regó un juego de dominó completo por toda la ciudad. Consígueme catorce fichas."
+goal = "Encuentra 14 fichas de dominó"
+metric = "dominoes"
+target = 14
+since_start = false
+reward_money = 4000
+reward_xp = 320

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_b0lce"]
+
+[resource]
+script = ExtResource("1_b0lce")
+id = "robinson"
+name = "Robinson"
+bio = "Fue mensajero de un banco. Puntual como reloj."
+speed = 4
+care = 4
+salary = 680
+fee = 2200
+min_reputation = 30

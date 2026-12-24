@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/order_def.gd" id="1_3h5pu"]
+
+[resource]
+script = ExtResource("1_3h5pu")
+id = "medicamentos"
+name = "Medicamentos"
+icon = "medicina"
+color = Color(0.12156863, 0.6627451, 0.44313726, 1)
+base_pay = 130
+pay_per_100m = 42.0
+speed_expected = 9.2
+slack = 22.0
+fragility = 0.25
+xp = 38
+items = PackedStringArray("una receta", "vitaminas", "jarabe para la tos", "un botiquín")
+lines = PackedStringArray("Me salvaste la noche.", "Mil gracias, de corazón.", "Mi abuela te manda bendiciones.")

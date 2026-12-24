@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/skill_def.gd" id="1_wgi02"]
+
+[resource]
+script = ExtResource("1_wgi02")
+id = "conduccion"
+name = "Conducción"
+desc = "+4 % de maniobra y menos caídas"
+icon = "timon"
+per_rank = {
+"handling": 0.04,
+"stability": 0.1
+}

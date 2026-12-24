@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="1_j4w8n"]
+
+[resource]
+script = ExtResource("1_j4w8n")
+id = "m13"
+order = 13
+chapter = "Puerto Caoba entero"
+title = "Brisa y salitre"
+from = "Concierge Félix"
+message = "Los huéspedes del Malecón pagan bien y se quejan mejor. ¿Te atreves?"
+goal = "Haz 5 entregas en el Malecón"
+metric = "sector_malecon"
+target = 5
+since_start = false
+reward_money = 3500
+reward_xp = 280

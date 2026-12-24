@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CourierDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/courier_def.gd" id="1_4h8rb"]
+
+[resource]
+script = ExtResource("1_4h8rb")
+id = "luisa"
+name = "Luisa Fernanda"
+bio = "Nunca ha roto un huevo."
+speed = 2
+care = 5
+salary = 440

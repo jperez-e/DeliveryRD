@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/event_def.gd" id="1_mtflr"]
+
+[resource]
+script = ExtResource("1_mtflr")
+id = "tapon"
+name = "Tapón"
+message = "Hora pico: el doble de carros en la calle. Busca los callejones."
+icon = "trafico"
+weight = 2.0
+minutes = 100.0
+hour_from = 7.0
+hour_to = 19.0
+effect = {
+"time": 0.15,
+"traffic": 1.6
+}

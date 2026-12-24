@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/shop_def.gd" id="1_ixdo4"]
+
+[resource]
+script = ExtResource("1_ixdo4")
+id = "colmado_esperanza"
+name = "Colmado La Esperanza"
+kind = "colmado"
+owner_name = "Doña Tatica"
+cell = Vector2i(2, 4)
+side = "w"
+along = 0.3
+width = 15.0
+color = Color(1, 0.8235294, 0.24705882, 1)
+accent = Color(0.8862745, 0.23921569, 0.23921569, 1)
+open_from = 6.5
+open_to = 25.0
+orders = PackedStringArray("colmado", "supermercado")

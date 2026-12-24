@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="1_23q25"]
+
+[resource]
+script = ExtResource("1_23q25")
+id = "carga"
+name = "Parrilla de carga"
+desc = "Un bulto más por nivel"
+icon = "paquete"
+costs = PackedInt32Array(1200, 4200)
+add = {
+"capacity": 1
+}
