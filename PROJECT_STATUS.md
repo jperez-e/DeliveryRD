@@ -5,7 +5,7 @@
 - APK: `builds/DeliveryRD.apk`, paquete `com.deliveryrd.juego`, código 1, ARM64, API 36, permiso único: vibración.
 - Windows: `builds/windows/DeliveryRD.exe`.
 - Firma: `signing/` (fuera de Git). Certificado SHA-256 `f584e971…4e950b`. **Hacer copia de seguridad.**
-- Repositorio privado: https://github.com/jperez-e/DeliveryRD. El APK se distribuye como release en ese mismo repositorio. No hay publicación comercial.
+- Repositorio público: https://github.com/jperez-e/DeliveryRD. El APK se distribuye como release en ese mismo repositorio. No está en ninguna tienda.
 
 ## Para continuar
 1. Lee `KNOWN_LIMITATIONS.md` y `TASKS.md`.
