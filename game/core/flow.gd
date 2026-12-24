@@ -21,6 +21,7 @@ func go(scene: String, args := {}) -> void:
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE; busy = false
 
 func play(mode := "historia", args := {}) -> void:
+	if busy: return
 	State.mode = mode; go("res://world/game.tscn", args)
 func menu() -> void: go("res://ui/main_menu.tscn")
 

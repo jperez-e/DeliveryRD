@@ -53,7 +53,7 @@ func _done(_o: Order, r: Dictionary) -> void:
 	if challenge:
 		if done >= challenge.deliveries: finish(true)
 		elif challenge.multi <= 1: _next.call_deferred()
-	else: time += 14.0 + r.stars * 4.0; _next.call_deferred()
+	else: time += maxf(2.0, 13.0 - done) + r.stars * 3.0; _next.call_deferred()
 
 func _physics_process(dt: float) -> void:
 	if over: return
@@ -86,6 +86,7 @@ static func load_records() -> Dictionary:
 
 ## Devuelve la historia tal como estaba.
 static func restore() -> void:
+	if Game.me: Game.me.process_mode = Node.PROCESS_MODE_DISABLED # la escena que termina ya no puede escribir en la historia
 	if backup.is_empty(): State.active = false; State.mode = "historia"; return
 	var m := backup; backup = {}
 	State.from_dict(m); State.mode = "historia"; State.active = true

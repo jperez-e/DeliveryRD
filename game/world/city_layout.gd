@@ -214,12 +214,21 @@ func on_bridge(p: Vector2) -> bool:
 		if absf(p.y - GZ[r]) <= row_half(r) + ACERA_W + 0.4: return true
 	return absf(p.y - GZ[FOOTBRIDGE]) <= 2.1
 
+var _hot := {} ## celdas de 16 m con badenes o rampas, para no recorrerlos en cada consulta
+func _build_hot() -> void:
+	for b in BUMPS + RAMPS:
+		var r: float = 6.0 if b in BUMPS else float(b[3]) + float(b[5])
+		for x in range(int(floor((b[0] - r) / 16)), int(floor((b[0] + r) / 16)) + 1):
+			for y in range(int(floor((b[1] - r) / 16)), int(floor((b[1] + r) / 16)) + 1): _hot[Vector2i(x, y)] = true
+
 func height(p: Vector2) -> float:
+	if _hot.is_empty(): _build_hot()
 	var h := 0.0
 	if p.x > -68 and p.x < 18:
 		if on_bridge(p): h = arch(p.x)
 		elif p.x > RIVER.x and p.x < RIVER.y: return -3.0
 	if p.y > 243: h = -0.05 * clampf((p.y - 243) / 4.0, 0, 1) - maxf(0.0, p.y - 262) * 0.045
+	if not _hot.has(Vector2i(floori(p.x / 16), floori(p.y / 16))): return h
 	for b in BUMPS:
 		var along: float = (p.y - b[1]) if b[2] == 0 else (p.x - b[0])
 		var across: float = (p.x - b[0]) if b[2] == 0 else (p.y - b[1])

@@ -21,7 +21,10 @@ func make(opts := {}) -> Order:
 	var free: bool = opts.get("free", false) # modo rápido: ignora nivel y horario
 	var cap := 9 if free else int(State.vehicle_stats().capacity)
 	for attempt in 24:
-		var shops: Array = sources() if not free else Content.list("shops").filter(func(s: ShopDef) -> bool: return not s.orders.is_empty() and Content.layout.shop_lots[s.id].sector == opts.sector)
+		var shops: Array = sources() if not free else Content.list("shops").filter(func(s: ShopDef) -> bool: return not s.orders.is_empty() and (not opts.has("sector") or Content.layout.shop_lots[s.id].sector == opts.sector))
+		if free and opts.has("type"):
+			var sell := shops.filter(func(s: ShopDef) -> bool: return opts.type in s.orders)
+			if not sell.is_empty(): shops = sell
 		if opts.has("shop"): shops = [Content.shop(opts.shop)]
 		if shops.is_empty(): return null
 		var s: ShopDef = shops[rng.randi() % shops.size()]
@@ -33,7 +36,7 @@ func make(opts := {}) -> Order:
 		var from: CityLayout.Lot = Content.layout.shop_lots[s.id]
 		var dmin: float = opts.get("dmin", 90.0)
 		var dmax: float = opts.get("dmax", 240.0 + State.level * 70.0)
-		var sect: Array = [opts.sector] if free else State.sectors
+		var sect: Array = [opts.sector] if opts.has("sector") else State.sectors
 		var cands := Content.layout.lots.filter(func(l: CityLayout.Lot) -> bool: return l.shop == "" and l.sector in sect and l.stop.distance_to(from.stop) > dmin and l.stop.distance_to(from.stop) < dmax)
 		if cands.is_empty(): continue
 		var l: CityLayout.Lot = cands[rng.randi() % cands.size()]
@@ -45,7 +48,7 @@ func make(opts := {}) -> Order:
 		o.lot = l.id; o.pickup = from.stop; o.dest = l.stop; o.address = l.address; o.sector = l.sector
 		o.distance = r.length; o.urgent = opts.get("urgent", false)
 		var turns: int = r.points.size()
-		o.time_limit = (o.distance / t.speed_expected + t.slack + turns * 1.2) * (1.0 + State.skill_sum("time") + Events.sum("time")) * (0.78 if o.urgent else 1.0)
+		o.time_limit = (o.distance / t.speed_expected + t.slack + turns * 1.2) * 0.88 * (1.0 + State.skill_sum("time") + Events.sum("time")) * (0.78 if o.urgent else 1.0)
 		o.difficulty = clampi(1 + int(t.fragility > 0.5) + int(o.distance > 480 or t.weight > 2) + int(o.urgent), 1, 3)
 		var pay := (t.base_pay + t.pay_per_100m * o.distance / 100.0) * float(Content.SECTOR_INFO[l.sector].mult) * (1.0 + 0.025 * (State.level - 1)) * (1.0 + State.skill_sum("pay") + Events.sum("pay")) * (0.92 + State.reputation / 400.0)
 		if o.urgent: pay *= 1.7

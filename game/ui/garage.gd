@@ -28,13 +28,14 @@ func _ready() -> void:
 	tabs.add_theme_constant_override("separation", 8); body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	for t in [["motos", "Motos"], ["mejoras", "Mejoras"], ["estilo", "Estilo"]]: var b := UiKit.button(t[1], func() -> void: tab = t[0]; refresh(), Pal.MARINO, "", 50); b.name = t[0]; tabs.add_child(b)
 	var right := UiKit.col([UiKit.row([UiKit.grow(cash), x]), tabs, body], 10); right.custom_minimum_size.x = 590; h.add_child(right)
+	RenderingServer.global_shader_parameter_set("noche", 0.0); RenderingServer.global_shader_parameter_set("mojado", 0.0)
 	_scene(); refresh()
 
 func _scene() -> void:
-	var e := WorldEnvironment.new(); e.environment = Environment.new(); e.environment.background_mode = Environment.BG_COLOR; e.environment.background_color = Color("123049"); e.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.environment.ambient_light_color = Color("9db9d6"); e.environment.ambient_light_energy = 0.75; vp.add_child(e)
-	var l := DirectionalLight3D.new(); l.rotation = Vector3(-0.9, 0.7, 0); l.light_energy = 1.0; l.shadow_enabled = true; l.light_color = Color("fff0d8"); vp.add_child(l)
+	var e := WorldEnvironment.new(); e.environment = Environment.new(); e.environment.background_mode = Environment.BG_COLOR; e.environment.background_color = Color("123049"); e.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.environment.ambient_light_color = Color("dbe6f2"); e.environment.ambient_light_energy = 0.8; vp.add_child(e)
+	var l := DirectionalLight3D.new(); l.rotation = Vector3(-0.9, 0.7, 0); l.light_energy = 1.25; l.shadow_enabled = true; l.light_color = Color("fff0d8"); vp.add_child(l)
 	var k := MeshKit.new(); k.cyl(Vector3(0, -0.22, 0), 2.0, 1.9, 0.2, 32, Pal.TURQUESA.darkened(0.25), true, Color("1d4a68")); k.cyl(Vector3(0, -0.03, 0), 1.75, 1.75, 0.03, 32, Color("245a7c"))
-	k.box(Vector3(0, 1.4, 3.2), Vector3(9, 3.4, 0.2), Color("1a4563")); for i in 5: k.wheel(Vector3(-3.2 + i * 0.05, 0.1 + i * 0.22, 2.6), 0.42, 0.2, Pal.NEGRO, Pal.METAL)
+	k.box(Vector3(0, 1.4, 3.2), Vector3(11, 3.4, 0.2), Color("2c6a8c")); for i in 5: k.wheel(Vector3(-3.2 + i * 0.05, 0.1 + i * 0.22, 2.6), 0.42, 0.2, Pal.NEGRO, Pal.METAL)
 	k.box(Vector3(2.6, 0.5, 2.7), Vector3(1.6, 1.0, 0.7), Pal.CORAL); for i in 3: k.box(Vector3(2.6, 0.2 + i * 0.3, 2.34), Vector3(1.4, 0.22, 0.03), Pal.CREMA)
 	var g := MeshInstance3D.new(); g.mesh = k.commit(); vp.add_child(g); vp.add_child(pivot); pivot.add_child(model); var c := Camera3D.new(); c.position = Vector3(0, 1.45, -4.2); vp.add_child(c); c.look_at(Vector3(0, 0.72, 0)); c.fov = 42; pivot.rotation.y = 0.6
 
@@ -52,7 +53,7 @@ func refresh(preview := "") -> void:
 	if preview != "": look = _with(look, Content.get_def("cosmetics", preview))
 	model.build(d.style, look, true); UiKit.clear(stats_box)
 	var s := State.vehicle_stats(sel, true)
-	for q in [["Velocidad", s.top_speed / 31.0, "%d km/h" % int(s.top_speed * 3.6)], ["Aceleración", s.accel / 14.0, ""], ["Frenos", s.brake / 25.0, ""], ["Maniobra", s.handling * s.grip / 1.9, ""], ["Estabilidad", s.stability / 2.3, ""], ["Carga", s.capacity / 6.0, "%d bultos" % s.capacity], ["Rendimiento", 0.55 / s.fuel_use, ""]]: var a := UiKit.label(q[0], 15, Color("b9cfdc")); a.custom_minimum_size.x = 100; var n := UiKit.label(q[2], 14, Pal.CREMA); n.custom_minimum_size.x = 74; stats_box.add_child(UiKit.row([a, UiKit.bar(q[1], 1.0, Pal.SOL, 9), n], 8))
+	for q in [["Velocidad", s.top_speed / 31.0, "%d km/h" % int(s.top_speed * 3.6)], ["Aceleración", s.accel / 14.0, ""], ["Frenos", s.brake / 25.0, ""], ["Maniobra", s.handling * s.grip / 1.9, ""], ["Estabilidad", s.stability / 2.3, ""], ["Carga", s.capacity / 6.0, "%d bulto%s" % [s.capacity, "" if s.capacity == 1 else "s"]], ["Rendimiento", 0.55 / s.fuel_use, ""]]: var a := UiKit.label(q[0], 15, Color("b9cfdc")); a.custom_minimum_size.x = 100; var n := UiKit.label(q[2], 14, Pal.CREMA); n.custom_minimum_size.x = 74; stats_box.add_child(UiKit.row([a, UiKit.bar(q[1], 1.0, Pal.SOL, 9), n], 8))
 	UiKit.clear(body); call("_" + tab); if keep > 0 and last_scroll: last_scroll.set_deferred("scroll_vertical", keep)
 
 func _with(l: Dictionary, c: CosmeticDef) -> Dictionary:
@@ -76,7 +77,7 @@ func _motos() -> void:
 		elif own: b = UiKit.button("Usar", func() -> void: State.current = v.id; sel = v.id; Bus.vehicle_changed.emit(); refresh(), Pal.TURQUESA, "", 50)
 		else: b = UiKit.button(Economy.fmt(v.price) if State.level >= v.level else "Nivel %d" % v.level, func() -> void: if Economy.buy_vehicle(v.id): Audio.play("nivel"); sel = v.id; refresh(), Pal.SOL, "", 50); b.disabled = State.level < v.level or not Economy.can(v.price)
 		var see := UiKit.button("Ver", func() -> void: sel = v.id; refresh(), Pal.MARINO.lightened(0.1), "", 50)
-		items.append(UiKit.card(UiKit.row([UiKit.badge("casco" if v.style != "carga" else "paquete", v.paint, 50), UiKit.grow(UiKit.col([UiKit.label(v.name, 20, Pal.CREMA, true), UiKit.label("%d km/h · %d bultos · mantenimiento %s" % [int(v.top_speed * 3.6), v.capacity, ["bajo", "medio", "alto"][0 if v.upkeep < 70 else (1 if v.upkeep < 100 else 2)]], 15, Color("b9cfdc"))], 0)), see, b]), Color("245374") if sel == v.id else Color("1c4260")))
+		items.append(UiKit.card(UiKit.row([UiKit.badge("casco" if v.style != "carga" else "paquete", v.paint, 50), UiKit.grow(UiKit.col([UiKit.label(v.name, 20, Pal.CREMA, true), UiKit.label("%d km/h · %d bulto%s · mantenimiento %s" % [int(v.top_speed * 3.6), v.capacity, "" if v.capacity == 1 else "s", ["bajo", "medio", "alto"][0 if v.upkeep < 70 else (1 if v.upkeep < 100 else 2)]], 15, Color("b9cfdc"))], 0)), see, b]), Color("245374") if sel == v.id else Color("1c4260")))
 	if State.garage.has(sel):
 		var g: Dictionary = State.garage[sel]; var rc := Economy.repair_cost(sel); var b := UiKit.button("Reparar %s" % Economy.fmt(rc) if rc > 0 else "Como nueva", func() -> void: if Economy.repair(sel) > 0: Audio.play("taller"); Bus.vehicle_changed.emit(); refresh(), Pal.CORAL, "llave", 50); b.disabled = rc <= 0 or State.money <= 0
 		items.append(UiKit.card(UiKit.row([UiKit.grow(UiKit.col([UiKit.label("Estado %d %%" % int(g.condition * 100), 18, Pal.CREMA, true), UiKit.bar(g.condition, 1, Pal.CORAL)], 5)), b])))

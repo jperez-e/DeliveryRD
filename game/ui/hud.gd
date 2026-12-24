@@ -24,7 +24,7 @@ var toasts := VBoxContainer.new()
 var banner_box: Control
 var flash_r := ColorRect.new()
 var perf := UiKit.label("", 14, Color.WHITE)
-var phone: Control
+var phone: CanvasLayer
 var pause_m: Control
 var left := VBoxContainer.new()
 var speed_box := VBoxContainer.new()
@@ -48,7 +48,7 @@ func _ready() -> void:
 	for l in [money, clock, speed]: l.add_theme_constant_override("outline_size", 9); l.add_theme_color_override("font_outline_color", Color(Pal.TINTA, 0.8))
 	var unit := UiKit.label("km/h", 15, Pal.CREMA); unit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; speed.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for l in [unit]: l.add_theme_constant_override("outline_size", 6); l.add_theme_color_override("font_outline_color", Color(Pal.TINTA, 0.8))
-	speed_box = UiKit.col([speed, unit, UiKit.row([UiKit.pic("gota", 16), fuel], 6), UiKit.row([UiKit.pic("llave", 16), cond], 6)], -2); speed_box.custom_minimum_size.x = 136; speed_box.mouse_filter = Control.MOUSE_FILTER_IGNORE; root.add_child(speed_box)
+	speed_box = UiKit.col([speed, unit, UiKit.row([UiKit.pic("gota", 16), fuel], 6), UiKit.row([UiKit.pic("llave", 16), cond], 6)], 1); speed_box.custom_minimum_size.x = 136; speed_box.mouse_filter = Control.MOUSE_FILTER_IGNORE; root.add_child(speed_box)
 	hint_box.add_theme_stylebox_override("panel", UiKit.box(Pal.SOL, 18, 14, 0, Pal.SOL.darkened(0.25), 5)); hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; hint_box.add_child(hint_l); hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE; hint_box.visible = false; root.add_child(hint_box)
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE; toasts.add_theme_constant_override("separation", 6); root.add_child(toasts)
 	root.add_child(perf); perf.add_theme_constant_override("outline_size", 5); perf.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -66,11 +66,11 @@ func _place() -> void:
 	var m := UiKit.safe(root); var s := root.size
 	left.position = Vector2(m.x + 20, m.y + 16)
 	var mb: Control = root.get_node("M"); mb.position = Vector2(s.x - m.z - 440, m.y + 14); mb.size = Vector2(240, 60)
-	speed_box.position = Vector2(s.x * 0.5 - 68 + (0.0 if not pad.touch() else 130.0), s.y - m.w - 132)
+	speed_box.position = Vector2(s.x * 0.5 - 68 + (0.0 if not pad.touch() else 130.0), s.y - m.w - 158)
 	if pad.touch() and s.x < 1400: speed_box.position.x = s.x * 0.5 + 66
 	hint_box.position = Vector2(s.x / 2 - 290, m.y + 100); hint_box.size.x = 580
 	toasts.position = Vector2(s.x / 2 - 260, m.y + 20); toasts.size.x = 520
-	perf.position = Vector2(s.x / 2 - 120, s.y - 22)
+	perf.position = Vector2(m.x + 24, s.y - 22)
 
 func _process(dt: float) -> void:
 	if not is_instance_valid(game) or game.bike.stats.is_empty(): return
@@ -131,14 +131,16 @@ func toast(t: String, ic := "aviso", col := Pal.CREMA) -> void:
 	for c in toasts.get_children(): if c.get_meta("t", "") == t: return
 	if toasts.get_child_count() > 2: toasts.get_child(0).free()
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.box(Color(Pal.TINTA, 0.9), 14, 10)); p.set_meta("t", t); p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_child(UiKit.row([UiKit.pic(ic, 26, col), UiKit.label(t, 18, Pal.CREMA, false, true)], 10)); toasts.add_child(p)
+	p.add_child(UiKit.row([UiKit.pic(ic, 26, col), _wrapped(t, 440)], 10)); toasts.add_child(p)
 	p.modulate.a = 0; var tw := p.create_tween(); tw.tween_property(p, "modulate:a", 1.0, 0.18); tw.tween_interval(3.0); tw.tween_property(p, "modulate:a", 0.0, 0.4); tw.tween_callback(p.queue_free)
+
+func _wrapped(t: String, w: float) -> Label: var l := UiKit.label(t, 18, Pal.CREMA, false, true); l.custom_minimum_size.x = w; return l
 
 var _bq: Array = []
 func banner(title: String, text: String, ic := "aviso", col := Pal.TURQUESA) -> void:
 	if banner_box: _bq.append([title, text, ic, col]); return
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.box(Pal.CREMA, 20, 16, 0, Color("d9c49c"), 6)); p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tl := UiKit.label(title, 24, Pal.TINTA, true); var tx := UiKit.label(text, 18, Color("35505f"), false, true)
+	var tl := UiKit.label(title, 24, Pal.TINTA, true); var tx := UiKit.label(text, 18, Color("35505f"), false, true); tx.custom_minimum_size.x = 440
 	p.add_child(UiKit.row([UiKit.badge(ic, col, 58), UiKit.grow(UiKit.col([tl, tx], 0))], 14)); p.custom_minimum_size.x = 560
 	banner_box = p; root.add_child(p); hint_box.visible = false
 	p.position = Vector2(root.size.x / 2 - 280, -160); var tw := p.create_tween()
@@ -151,7 +153,7 @@ func _delivered(o: Order, r: Dictionary) -> void:
 	flash(Color(1, 0.8, 0.2, 0.22))
 	var line := func(a: String, b: int) -> Control: return UiKit.row([UiKit.grow(UiKit.label(a, 17, Color("35505f"))), UiKit.label(Economy.fmt(b), 18, Pal.TINTA, true)])
 	var st := UiKit.stars(r.stars); st.alignment = BoxContainer.ALIGNMENT_CENTER
-	var items := [st, UiKit.label("“%s”" % (o.type.lines[o.id % o.type.lines.size()] if r.stars >= 3 else ["Llegó tarde, mi hermano.", "Eso vino estrujado.", "Hay que tener más cuidado."][o.id % 3]), 17, Color("35505f"), false, true), line.call("Entrega" + (" (tarde)" if r.late else ""), r.pay)]
+	var items := [st, UiKit.label("“%s”" % (o.type.lines[o.id % o.type.lines.size()] if r.stars >= 3 else ["Llegó tarde, mi hermano.", "Eso vino estrujado.", "Hay que tener más cuidado."][o.id % 3]), 17, Color("35505f")), line.call("Entrega" + (" (tarde)" if r.late else ""), r.pay)]
 	if r.tip > 0: items.append(line.call("Propina", r.tip))
 	if r.clean > 0: items.append(line.call("Manejo limpio", r.clean))
 	if r.multi > 0: items.append(line.call("Ruta múltiple", r.multi))
@@ -188,7 +190,7 @@ func leave() -> void:
 	Flow.menu()
 
 func _settings() -> void:
-	var s: Control = load("res://ui/settings_panel.gd").new(); add_child(s); s.closed.connect(s.queue_free)
+	var s: CanvasLayer = load("res://ui/settings_panel.gd").new(); add_child(s); s.closed.connect(s.queue_free)
 
 func back() -> void:
 	if phone: phone.closed.emit()

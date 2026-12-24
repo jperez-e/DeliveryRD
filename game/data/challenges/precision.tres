@@ -8,6 +8,6 @@ id = "precision"
 name = "Bizcocho de tres pisos"
 desc = "Tres entregas delicadísimas. Al segundo golpe, se acabó."
 order_type = "especial"
-seconds = 260.0
+seconds = 220.0
 max_hits = 1
 medals = PackedInt32Array(0, 40, 80)

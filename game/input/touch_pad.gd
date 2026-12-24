@@ -14,7 +14,7 @@ var force_show := false
 var _t := 0.0
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE
 	Bus.settings_changed.connect(queue_redraw)
 
 func touch() -> bool: return DisplayServer.is_touchscreen_available() or force_show

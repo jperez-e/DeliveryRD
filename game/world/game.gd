@@ -21,7 +21,7 @@ var _route_t := 0.0
 var _slow := 0.0
 var _seen_node := -1
 var _red_stop := -1
-var _garage: Control
+var _garage: CanvasLayer
 var _breakdown := 0.0
 
 func _ready() -> void:
@@ -38,7 +38,7 @@ func _ready() -> void:
 	traffic.signals = signals; traffic.player = bike; traffic.cam = cam; traffic.nav = nav; add_child(traffic)
 	peds.player = bike; peds.cam = cam; add_child(peds)
 	add_child(markers); orders.setup(nav, bike); add_child(orders)
-	bike.place(State.player_pos, State.player_yaw); cam.snap()
+	bike.place(State.player_pos, State.player_yaw); cam.snap(); traffic.prefill()
 	Events.clear()
 	_sectors(); world.spawn_dominoes(State.dominoes if State.mode == "historia" else range(28))
 	hud = Hud.new(); hud.game = self; add_child(hud)

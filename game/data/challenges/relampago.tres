@@ -10,6 +10,6 @@ desc = "Cuatro entregas exprés con la Relámpago por las avenidas."
 vehicle = "relampago"
 sector = "centro"
 order_type = "documentos"
-seconds = 280.0
+seconds = 230.0
 deliveries = 4
 medals = PackedInt32Array(0, 45, 90)

@@ -17,6 +17,7 @@ class Car:
 	var stuck := 0.0; var honk := 0.0
 	var p0 := Vector3.ZERO; var p1 := Vector3.ZERO; var y0 := 0.0; var y1 := 0.0; var pt1 := 0.0
 	var turn_dir := 0
+	var shift := 0.0; var shift_to := 0.0; var jam := 0.0
 	func pos() -> Vector2:
 		if not turning: return a + (b - a) * (s / total)
 		var t := clampf(s / total, 0, 1); return a.lerp(c, t).lerp(c.lerp(b, t), t)
@@ -24,7 +25,7 @@ class Car:
 		if not turning: return (b - a).normalized()
 		var t := clampf(s / total, 0, 1); return ((c - a) * (1 - t) + (b - c) * t).normalized()
 
-const POOL := 30
+const POOL := 32
 var L: CityLayout
 var signals: TrafficSignals
 var player: PlayerBike
@@ -73,8 +74,8 @@ func set_locks(unlocked: Array) -> void:
 
 func target_count() -> int:
 	var h := State.hour()
-	var base := 22.0
-	if h >= 7 and h < 9.5 or h >= 16.5 and h < 19: base = 27.0
+	var base := 27.0
+	if h >= 7 and h < 9.5 or h >= 16.5 and h < 19: base = 32.0
 	elif h < 5.5 or h >= 22: base = 10.0
 	return mini(POOL, int(base * Settings.v.traffic * (Events.sum("traffic") if Events.active_has("traffic") else 1.0)))
 
@@ -90,7 +91,7 @@ func _setback(e: CityLayout.Edge, n: int) -> float:
 	return h + 3.3
 
 func _enter_lane(c: Car, e: CityLayout.Edge, from: int, s := 0.0) -> void:
-	c.edge = e.id; c.from = from; c.turning = false; c.node = -1; c.next_edge = -1
+	c.shift_to = 0.0; c.jam = 0.0; c.edge = e.id; c.from = from; c.turning = false; c.node = -1; c.next_edge = -1
 	var d := e.dir if e.a == from else -e.dir
 	var p := e.p if e.a == from else e.q
 	var o := MotoSim.right_of(d) * e.lane()
@@ -103,19 +104,23 @@ func _lane_free(e: CityLayout.Edge, from: int, s: float, gap: float) -> bool:
 	for o: Car in lanes.get(key(e.id, from), []): if absf(o.s - s) < gap + o.len * 0.5: return false
 	return true
 
-func _spawn() -> void:
+func prefill() -> void: for i in 60: if active() < target_count(): _spawn(true)
+
+func _spawn(first := false) -> void:
 	var pp := player.planar(); var f := -cam.global_basis.z; var cf := Vector2(f.x, f.z).normalized()
-	for t in 6:
+	var mine := rng.randf() < 0.55 # poco más de la mitad aparece en la misma calle que recorre el jugador
+	for t in 24:
 		var e: CityLayout.Edge = L.edges[rng.randi() % L.edges.size()]
 		if not usable(e) or e.length < 26: continue
 		var m := (e.p + e.q) / 2; var d := m.distance_to(pp)
-		if d < 65 or d > 200 or (d < 135 and (m - pp).normalized().dot(cf) > 0.35): continue
+		if mine and t < 20 and (absf((m - pp).cross(cf)) > 14 or absf(e.dir.dot(cf)) < 0.8): continue
+		if d < (24 if first else 48) or d > 165 or (not first and d < 112 and (m - pp).normalized().dot(cf) > 0.35): continue
 		var from := e.a if rng.randf() < 0.5 else e.b
 		for c in cars:
 			if c.on: continue
-			var s := e.length * 0.3
+			var s := minf(e.length * rng.randf_range(0.12, 0.5), maxf(0.0, (e.length - _setback(e, e.a) - _setback(e, e.b)) * 0.6))
 			if not _lane_free(e, from, s, 9.0): break
-			_enter_lane(c, e, from, minf(s, 999)); c.s = minf(c.s, c.total * 0.6)
+			_enter_lane(c, e, from, s)
 			c.on = true; c.v = c.vmax * 0.6; c.stuck = 0; c.body.visible = true; c.body.get_node("V").visible = true; c.body.process_mode = Node.PROCESS_MODE_INHERIT
 			_place(c); c.p0 = c.p1; c.y0 = c.y1; stats.spawned += 1
 			return
@@ -129,6 +134,7 @@ func _choose(c: Car, n: int) -> int:
 		var fd := f.dir if f.a == n else -f.dir
 		opts.append(i)
 		if fd.dot(d) > 0.9: opts.append(i); opts.append(i)
+		if fd.dot(player.planar() - L.nodes[n].p) > 70: opts.append(i); opts.append(i) # los lejanos tienden a volver hacia el jugador
 	return opts[rng.randi() % opts.size()] if not opts.is_empty() else c.edge # callejón sin salida: vuelta en U
 
 func _start_turn(c: Car, n: int) -> void:
@@ -167,15 +173,24 @@ func _may_cross(c: Car, n: int) -> bool:
 	return true
 
 func _gap(c: Car) -> float:
-	var g := 1e9
+	var g := 1e9; var left := c.total - c.s
 	if not c.turning:
 		for o: Car in lanes.get(key(c.edge, c.from), []): if o != c and o.s > c.s: g = minf(g, o.s - c.s - (o.len + c.len) * 0.5)
+	# Lo que sigue: coches girando hacia el mismo tramo y cola del próximo carril
+	if c.next_edge >= 0 and left < 26:
+		var n := c.node if c.turning else L.edges[c.edge].other(c.from); var cross := 0.0
+		if not c.turning: cross = _setback(L.edges[c.edge], n) + _setback(L.edges[c.next_edge], n)
+		for o: Car in lanes.get(key(c.next_edge, n), []): g = minf(g, left + cross + o.s - (o.len + c.len) * 0.5)
+		for o: Car in holds.get(n, []):
+			if o == c or o.next_edge != c.next_edge: continue
+			if c.turning and o.total - o.s < left: g = minf(g, left - (o.total - o.s) - (o.len + c.len) * 0.5)
+			elif not c.turning: g = minf(g, left + o.s - (o.len + c.len) * 0.5)
 	var p := c.pos(); var d := c.dir(); var r := player.planar() - p
 	var ahead := r.dot(d)
 	if ahead > 0 and ahead < 26:
-		var lat := absf(r.dot(MotoSim.right_of(d)))
+		var lat := absf(r.dot(MotoSim.right_of(d)) + c.shift)
 		var w: float = CarKit.SPECS[c.kind][0] * 0.5 + 0.75
-		if lat < w: g = minf(g, ahead - c.len * 0.5 - 1.2)
+		if lat < w: g = minf(g, ahead - c.len * 0.5 - 1.2); c.jam = c.jam + 0.05 if player.kmh() < 3 else 0.0
 	return g
 
 func _physics_process(dt: float) -> void:
@@ -188,12 +203,12 @@ func _physics_process(dt: float) -> void:
 		n_on += 1
 		c.p0 = c.p1; c.y0 = c.y1
 		var far := c.pos().distance_to(pp)
-		if far > 235: _off(c); continue
+		if far > 185: _off(c); continue
 		# Los lejanos deciden menos veces
 		if (fr + i) % (3 if far < 80 else 8) == 0: _think(c)
 		var acc := 3.2 if c.want > c.v else 9.0
 		c.v = move_toward(c.v, c.want, acc * dt)
-		c.s += c.v * dt
+		c.s += c.v * dt; c.shift = move_toward(c.shift, c.shift_to, dt * minf(1.6, 0.3 + c.v))
 		c.brake.visible = c.want < c.v - 0.3 or c.v < 0.2
 		c.stuck = c.stuck + dt if c.v < 0.3 else 0.0
 		if c.stuck > 14.0 and far > 45 and not _in_view(c.pos()) or c.stuck > 60: stats.unstuck += 1; _off(c); continue
@@ -237,12 +252,16 @@ func _think(c: Car) -> void:
 	c.want = v
 	# Bocina si el jugador lo tranca
 	c.honk -= 0.05
+	# Si el jugador está parado en medio, tras unos segundos lo rodean por la izquierda
+	var gone := (player.planar() - c.pos()).dot(c.dir()) < -c.len * 0.5 - 1.5 or c.turning
+	if c.jam > 2.0 and not c.turning and _lane_free(L.edges[c.edge], L.edges[c.edge].other(c.from), c.total - c.s - 14.0, 16.0): c.shift_to = 2.7
+	if gone and c.shift_to > 0: c.shift_to = 0.0; c.jam = 0.0
 	if g < 3 and c.v < 0.5 and c.stuck > 3.5 and c.honk <= 0 and player.kmh() < 3 and c.pos().distance_to(player.planar()) < 9: c.honk = 6.0; Audio.play("bocina", rng.randf_range(0.85, 1.15), -9)
 
 func _place(c: Car) -> void:
-	var p := c.pos(); var d := c.dir()
+	var d := c.dir(); var p := c.pos() - MotoSim.right_of(d) * c.shift
 	c.p1 = Vector3(p.x, L.height(p), p.y); c.y1 = atan2(-d.x, -d.y)
-	c.pt1 = atan2(L.height(p + d * 1.5) - L.height(p - d * 1.5), 3.0)
+	c.pt1 = 0.0 if p.distance_squared_to(player.planar()) > 6400 else atan2(L.height(p + d * 1.5) - L.height(p - d * 1.5), 3.0)
 	c.body.global_transform = Transform3D(Basis(Vector3.UP, c.y1), c.p1)
 
 func _process(_dt: float) -> void:

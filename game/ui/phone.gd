@@ -45,11 +45,11 @@ func _pedidos() -> void:
 		items.append(UiKit.label("En curso · carga %d de %d" % [om.used(), om.capacity()], 18, Pal.SOL, true))
 		for o in om.active:
 			var guide := UiKit.button("Guiar", func() -> void: om.focus = om.active.find(o); Bus.orders_changed.emit(); closed.emit(), Pal.TURQUESA, "", 48); var no := UiKit.button("Cancelar", func() -> void: om.cancel(o); again(), Pal.CORAL, "", 48)
-			items.append(UiKit.card(UiKit.row([UiKit.badge(o.type.icon, o.type.color), UiKit.grow(UiKit.col([UiKit.label("%s para %s" % [o.item.capitalize() if o.item.length() < 14 else o.item, o.client], 19, Pal.CREMA, true), UiKit.label("%s · %s" % [Order.ST_NAMES[o.state], o.address if o.picked() else o.shop.name], 16, Color("b9cfdc"))], 0)), guide, no]), Color("245374")))
+			items.append(UiKit.card(UiKit.row([UiKit.badge(o.type.icon, o.type.color), UiKit.grow(UiKit.col([UiKit.label("%s para %s" % [o.item.left(1).to_upper() + o.item.substr(1), o.client], 19, Pal.CREMA, true), UiKit.label("%s · %s" % [Order.ST_NAMES[o.state], o.address if o.picked() else o.shop.name], 16, Color("b9cfdc"))], 0)), guide, no]), Color("245374")))
 	items.append(UiKit.label("Disponibles", 18, Pal.SOL, true))
 	if om.offers.is_empty(): items.append(UiKit.label("Nadie ha pedido nada todavía. Los comercios abren temprano; date una vuelta.", 18, Color("b9cfdc"), false, true))
 	for o in om.offers:
-		var why := om.why_not(o); var b := UiKit.button("Aceptar", func() -> void: om.accept(o); again() if om.used() < om.capacity() and game.tutorial == null else closed.emit(), Pal.TURQUESA, "", 56); b.disabled = why != ""; b.custom_minimum_size.x = 120
+		var why := om.why_not(o); var b := UiKit.button("Aceptar", _accept.bind(o), Pal.TURQUESA, "", 56); b.disabled = why != ""; b.custom_minimum_size.x = 120
 		var chips := UiKit.row([_chip("mapa", "%d m" % (roundi(o.distance / 10) * 10)), _chip("reloj", UiKit.time(o.time_limit)), _chip("paquete", "%d" % o.type.weight), _chip("aviso", ["Fácil", "Media", "Difícil"][o.difficulty - 1], [Pal.VERDE.lightened(0.25), Pal.SOL, Pal.CORAL][o.difficulty - 1])], 16)
 		if o.type.fragility >= 0.5: chips.add_child(_chip("copa", "Frágil", Pal.CORAL.lightened(0.2)))
 		if o.urgent: chips.add_child(_chip("reloj", "URGENTE", Pal.CORAL.lightened(0.2)))
@@ -57,6 +57,11 @@ func _pedidos() -> void:
 		var pay := UiKit.label(Economy.fmt(o.reward), 26, Pal.SOL, true)
 		items.append(UiKit.card(UiKit.row([UiKit.badge(o.type.icon, o.type.color, 60), UiKit.grow(UiKit.col([UiKit.label("%s · %s" % [o.type.name, o.shop.name], 19, Pal.CREMA, true), UiKit.label("%s a %s" % [o.client, o.address], 16, Color("b9cfdc")), chips], 2)), pay, b], 14)))
 	_list(items)
+
+func _accept(o: Order) -> void:
+	var om := game.orders; om.accept(o)
+	if om.used() < om.capacity() and game.tutorial == null: again()
+	else: closed.emit()
 
 func _mapa() -> void:
 	var map := CityMap.new(); map.game = game; var v := []

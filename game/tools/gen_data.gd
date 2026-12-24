@@ -147,10 +147,10 @@ func _init() -> void:
 		put("achievements", AchievementDef.new(), {"id": d[0], "name": d[1], "desc": d[2], "metric": d[3], "target": d[4], "reward": d[5]})
 	# --- Desafíos
 	for d in [
-		{"id": "precision", "name": "Bizcocho de tres pisos", "desc": "Tres entregas delicadísimas. Al segundo golpe, se acabó.", "vehicle": "guaraguao", "sector": "barrio", "order_type": "especial", "seconds": 260.0, "deliveries": 3, "max_hits": 1, "medals": PackedInt32Array([0, 40, 80])},
-		{"id": "eficiencia", "name": "Con lo que queda", "desc": "Cuatro entregas con un cuarto de tanque. Planifica y no aceleres de más.", "vehicle": "guaraguao", "sector": "barrio", "order_type": "colmado", "seconds": 330.0, "deliveries": 4, "fuel": 24.0, "medals": PackedInt32Array([0, 50, 100])},
-		{"id": "planificacion", "name": "Cuatro bultos, una ruta", "desc": "Cuatro pedidos a la vez en la Mula. El orden lo decides tú.", "vehicle": "mula", "sector": "barrio", "order_type": "paquete", "seconds": 300.0, "deliveries": 4, "multi": 4, "medals": PackedInt32Array([0, 45, 90])},
-		{"id": "relampago", "name": "Rayo en el Centro", "desc": "Cuatro entregas exprés con la Relámpago por las avenidas.", "vehicle": "relampago", "sector": "centro", "order_type": "documentos", "seconds": 280.0, "deliveries": 4, "medals": PackedInt32Array([0, 45, 90])},
+		{"id": "precision", "name": "Bizcocho de tres pisos", "desc": "Tres entregas delicadísimas. Al segundo golpe, se acabó.", "vehicle": "guaraguao", "sector": "barrio", "order_type": "especial", "seconds": 220, "deliveries": 3, "max_hits": 1, "medals": PackedInt32Array([0, 40, 80])},
+		{"id": "eficiencia", "name": "Con lo que queda", "desc": "Cuatro entregas con un cuarto de tanque. Planifica y no aceleres de más.", "vehicle": "guaraguao", "sector": "barrio", "order_type": "colmado", "seconds": 260, "deliveries": 4, "fuel": 24.0, "medals": PackedInt32Array([0, 50, 100])},
+		{"id": "planificacion", "name": "Cuatro bultos, una ruta", "desc": "Cuatro pedidos a la vez en la Mula. El orden lo decides tú.", "vehicle": "mula", "sector": "barrio", "order_type": "paquete", "seconds": 190, "deliveries": 4, "multi": 4, "medals": PackedInt32Array([0, 45, 90])},
+		{"id": "relampago", "name": "Rayo en el Centro", "desc": "Cuatro entregas exprés con la Relámpago por las avenidas.", "vehicle": "relampago", "sector": "centro", "order_type": "documentos", "seconds": 230, "deliveries": 4, "medals": PackedInt32Array([0, 45, 90])},
 	]: put("challenges", ChallengeDef.new(), d)
 	print("contenido generado")
 	quit()

@@ -6,7 +6,7 @@ static var _theme: Theme
 static var _icons := {}
 
 static func body(weight := 700) -> Font:
-	if _body == null: _body = FontVariation.new(); _body.base_font = load("res://assets/fonts/Nunito.ttf"); _body.variation_opentype = {"wght": weight}
+	if _body == null: _body = FontVariation.new(); _body.base_font = load("res://assets/fonts/Nunito.ttf"); _body.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
 	return _body
 
 static func icon(n: String) -> Texture2D:

@@ -8,7 +8,7 @@ class Ped:
 	var side := 1.0
 	var t := 0.0; var dirn := 1.0; var v := 1.2
 	var phase := 0.0; var dodge := 0.0; var on := false
-	var shout := 0.0
+	var shout := 0.0; var skip := 0.0
 var L: CityLayout
 var player: PlayerBike
 var cam: Camera3D
@@ -43,15 +43,22 @@ func _ready() -> void:
 	for i in 16:
 		var p := make(rng); p.v = rng.randf_range(0.9, 1.5); p.root.visible = false; add_child(p.root); peds.append(p)
 
+var _rain := false; var _odd := 0
 func _process(dt: float) -> void:
 	if player == null: return
-	var pp := player.planar(); var max_n := int(16 * Settings.v.traffic * (0.35 if State.is_night() else 1.0) * (0.4 if Events.sum("rain") > 0 else 1.0))
+	_odd += 1
+	if _odd % 30 == 0: _rain = Events.sum("rain") > 0
+	var pp := player.planar(); var max_n := int(16 * Settings.v.traffic * (0.35 if State.is_night() else 1.0) * (0.4 if _rain else 1.0))
 	for i in peds.size():
 		var p := peds[i]
 		if not p.on:
 			if i < max_n and rng.randf() < 0.06: _spawn(p, pp)
 			continue
-		p.t += p.v * p.dirn * dt * (0.3 if p.dodge > 0.3 else 1.0); p.phase += dt * p.v * 5.2
+		var fast := not p.on or p.root.position.distance_squared_to(player.global_position) < 1600 or (_odd + i) % 3 == 0
+		p.skip += dt
+		if not fast: continue
+		var dt2 := p.skip; p.skip = 0.0
+		p.t += p.v * p.dirn * dt2 * (0.3 if p.dodge > 0.3 else 1.0); p.phase += dt2 * p.v * 5.2
 		if p.t < 3 or p.t > p.edge.length - 3: p.dirn = -p.dirn; p.t = clampf(p.t, 3, p.edge.length - 3)
 		var n := MotoSim.right_of(p.edge.dir) * p.side
 		var pos := p.edge.p + p.edge.dir * p.t + n * (p.edge.half + 1.5)
